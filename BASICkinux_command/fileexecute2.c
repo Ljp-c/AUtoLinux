@@ -54,6 +54,38 @@ pram[10]='\0';
 return pram;
 }
 
+//UID: the user ID of the file owner.
+#include <pwd.h>
+void print_user_info(struct stat st) {
+struct passwd *pw=getpwuid(st.st_uid);
+if (pw != NULL) {
+    printf("User Name: %s\n", pw->pw_name);
+} else {
+    printf("User ID: %ld\n", (long)st.st_uid);
+}
+}   
+
+#include <grp.h>
+void print_group_info(struct stat st)
+{
+    struct group *gr=getgrgid(st.st_gid);
+    if (gr!= NULL) {
+        printf("Group Name:%s\n",gr->gr_name); 
+    } else {
+        printf("Group ID: %ld\n", (long)st.st_gid);
+    }
+}
+
+#include <time.h>
+void print_time_info(struct stat st)
+{
+    char time_str[64];
+    struct tm *tm_info=localtime(&st.st_mtime);
+    strftime(time_str,sizeof(time_str),"%Y-%m-%d %H:%M:%S",tm_info);
+    printf("Last Modified Time: %s\n",time_str);
+}
+
+
 int main (int argc ,char *Argv[])
 {
 struct stat st;
@@ -67,12 +99,12 @@ return -1;//checking if the file exists and if it doesn't exist, it will print a
 
 //checkin the path file exist or not
 
-if(stat(Argv[2],&st)<0){
+if(stat(Argv[1],&st)<0){
     perror("stat");
     return -1;
 }
 
-if (stat(Argv[2],&st))
+if (stat(Argv[1],&st) == 0)
 {
 
 printf("user ID %ld\n",(long)st.st_uid);
@@ -83,7 +115,13 @@ printf("the link num%ld\n",(long)st.st_nlink);
 
 printf("the file mode is %s\n",mode_to_string(st.st_mode));
 
-return 1;
-}
+print_user_info(st);
+
+print_group_info(st);
+
+print_time_info(st);
+
 return 0;
+}
+return 1;
 }
