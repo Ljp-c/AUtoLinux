@@ -135,7 +135,7 @@ DIR *dir=opendir(dir_info);
     if (dir==NULL)
     {
         printf("failed to open directory %s\n",dir_info);
-        return -1;
+        return;
     }
 
     struct dirent *entery;
@@ -158,7 +158,7 @@ DIR *dir=opendir(dir_info);
     if (dir==NULL)
     {
         printf("failed to open directory %s\n",dir_info);
-        return -1;
+        return;
     }
 
     struct dirent *entery;
@@ -187,7 +187,7 @@ DIR *dir=opendir(dir_info);
     if (dir==NULL)
     {
         printf("failed to open directory %s\n",dir_info);
-        return -1;
+        return;
     }
 
     struct dirent *entery;
